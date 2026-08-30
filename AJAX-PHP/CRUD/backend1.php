@@ -10,6 +10,27 @@ if (isset($_POST['action']) && $_POST['action'] == 'insert') {
 
     $errors = [];
 
+	$photoPath = null;
+
+	if (isset($_FILES['photo']) && $_FILES['photo']['error'] == 0) {
+
+		$uploadDir = 'uploads/';
+
+		if (!is_dir($uploadDir)) {
+			mkdir($uploadDir, 0777, true);
+		}
+
+		$extension = pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION);
+
+		$fileName = time() . '_' . uniqid() . '.' . $extension;
+
+		$targetFile = $uploadDir . $fileName;
+
+		if (move_uploaded_file($_FILES['photo']['tmp_name'], $targetFile)) {
+			$photoPath = $targetFile;
+		}
+	}
+
     //check email
     $emailcheck = "SELECT id FROM students 
                    WHERE email='$email'";
@@ -39,8 +60,8 @@ if (isset($_POST['action']) && $_POST['action'] == 'insert') {
 
 
     //insert record
-    $sql = "INSERT INTO students (firstname,lastname,email,mobile)
-            VALUES ('$firstname','$lastname','$email','$mobile')";
+    $sql = "INSERT INTO students (firstname,lastname,email,mobile,photo) 
+	VALUES ('$firstname','$lastname','$email','$mobile','$photoPath')";
 
     if (mysqli_query($conn,$sql)) {
         echo json_encode([
@@ -62,6 +83,7 @@ if (isset($_POST['readrecord'])) {
 					<th>Last name</th>
 					<th>Email Address</th>
 					<th>Mobile Number</th>
+					<th>Photo</th>
 					<th>Edit Action</th>
 					<th>Delete Action</th>
 				</tr>';
@@ -78,6 +100,17 @@ if (isset($_POST['readrecord'])) {
 			  <td>" . $row['lastname'] . "</td>
 			  <td>" . $row['email'] . "</td>
 			  <td>" . $row['mobile'] . "</td>
+			  <td>";
+
+				if (!empty($row['photo']) && file_exists($row['photo'])) {
+					$data .= "<img src='" . $row['photo'] . "' 
+								width='70' height='70' 
+								style='object-fit:cover;'>";
+				} else {
+					$data .= "No Photo";
+				}
+
+				$data .= "</td>
 			  <td>
 			    <button class='btn btn-warning' onclick='GetUserDetail(" . $row['id'] . ")'>Edit</button>
 			  </td>
@@ -136,9 +169,36 @@ if(isset($_POST['hidden_user_idupd'])){
 	$lastnameupd=$_POST['lastnameupd'];
 	$emailupd=$_POST['emailupd'];
 	$mobileupd=$_POST['mobileupd'];
+	$photoUpdate = "";
 
-	$query= " UPDATE `students` SET `firstname`='$firstnameupd',`lastname`='$lastnameupd',`email`='$emailupd',`mobile`='$mobileupd' WHERE id = '$hidden_user_idupd' ";
-	$result= mysqli_query($conn,$query);
+	if (isset($_FILES['photo']) && $_FILES['photo']['error'] == 0) {
+
+		$uploadDir = 'uploads/';
+
+		if (!is_dir($uploadDir)) {
+			mkdir($uploadDir, 0777, true);
+		}
+
+		$extension = pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION);
+
+		$fileName = time() . '_' . uniqid() . '.' . $extension;
+
+		$targetFile = $uploadDir . $fileName;
+
+		if (move_uploaded_file($_FILES['photo']['tmp_name'], $targetFile)) {
+
+			$photoUpdate = ", photo='$targetFile'";
+		}
+	}
+
+	$query = "UPDATE students SET 
+			firstname='$firstnameupd',
+			lastname='$lastnameupd',
+			email='$emailupd',
+			mobile='$mobileupd'
+			$photoUpdate
+			WHERE id='$hidden_user_idupd'";
+		$result= mysqli_query($conn,$query);
 }
 ?>
 

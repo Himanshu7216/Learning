@@ -54,6 +54,11 @@
                 <span id="mobileErr" class="text-danger"></span>
                 <input type="text" name="" id="mobile" class="form-control" placeholder="Mobile number">
               </div>
+              <div class="form-group">
+                <label>Photo:</label>
+                <span id="photoErr" class="text-danger"></span>
+                <input type="file" id="photo" class="form-control" accept="image/*">
+            </div>
             </div>
 
             <!-- Modal footer -->
@@ -102,6 +107,20 @@
                 <span id="umobileErr" class="text-danger"></span>
                 <input type="text" name="" id="update_mobile" class="form-control" placeholder="Mobile number">
               </div>
+              <div class="form-group">
+                <label>Photo:</label>
+                <span id="uphotoErr" class="text-danger"></span>
+
+                <div class="mb-2">
+                    <img id="update_photo_preview"
+                        src=""
+                        width="100"
+                        height="100"
+                        style="object-fit:cover; display:none;">
+                </div>
+
+                <input type="file" id="update_photo" class="form-control" accept="image/*">
+            </div>
             </div>
 
             <!-- Modal footer -->
@@ -152,17 +171,26 @@
       var lastname = $('#lastname').val();
       var email = $('#email').val();
       var mobile = $('#mobile').val();
+      var photo = $('#photo')[0].files[0];
+
+      var formData = new FormData();
+
+        formData.append('action', 'insert');
+        formData.append('firstname', firstname);
+        formData.append('lastname', lastname);
+        formData.append('email', email);
+        formData.append('mobile', mobile);
+
+        if (photo) {
+            formData.append('photo', photo);
+        }
 
       $.ajax({
         url: 'backend1.php',
         type: 'post',
-        data: {
-          action: 'insert',
-          firstname: firstname,
-          lastname: lastname,
-          email: email,
-          mobile: mobile
-        },
+        data:formData,
+        contentType: false,
+        processData: false,
         success: function(data, status) {
 
           var res = JSON.parse(data);
@@ -183,6 +211,7 @@
           alert(res.message);
 
           $('#myModal').modal('hide');
+
           $('#insertform')[0].reset();
           readrecords();
         }
@@ -219,6 +248,15 @@
         $('#update_lastname').val(user.lastname);
         $('#update_email').val(user.email);
         $('#update_mobile').val(user.mobile);
+        if (user.photo && user.photo !== '') {
+            $('#update_photo_preview')
+                .attr('src', user.photo)
+                .show();
+        } else {
+            $('#update_photo_preview')
+                .attr('src', '')
+                .hide();
+        }
       });
       $('#update_user_model').modal('show');
     }
@@ -229,18 +267,35 @@
       var emailupd = $('#update_email').val();
       var mobileupd = $('#update_mobile').val();
       var hidden_user_idupd = $('#hidden_user_id').val();
+      var photo = $('#update_photo')[0].files[0];
 
-      $.post('backend1.php', {
-        action: 'update',
-        firstnameupd: firstnameupd,
-        lastnameupd: lastnameupd,
-        emailupd: emailupd,
-        mobileupd: mobileupd,
-        hidden_user_idupd: hidden_user_idupd
-      }, function(data, status) {
-        $('#update_user_model').modal('hide');
-        readrecords();
-      });
+      var formData = new FormData();
+
+        formData.append('action', 'update');
+        formData.append('firstnameupd', firstnameupd);
+        formData.append('lastnameupd', lastnameupd);
+        formData.append('emailupd', emailupd);
+        formData.append('mobileupd', mobileupd);
+        formData.append('hidden_user_idupd', hidden_user_idupd);
+
+        if (photo) {
+            formData.append('photo', photo);
+        }
+
+        $.ajax({
+            url: 'backend1.php',
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+
+            success: function(data) {
+                $('#update_user_model').modal('hide');
+                $('#updateform')[0].reset();
+                $('#update_photo_preview').hide();
+                readrecords();
+            }
+        });
     }
   </script>
 </body>
