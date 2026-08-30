@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+	<script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <h1>Jquery Fadding Effect</h1>
+	<h4 id="ram" style="display:none;">Jay Shree Ram</h4>
+	<button id='show'>Fade In</button>
+	<button id='hide'>Fade Out</button>
+	<button id='toggle'>Fade Toggle</button>
+	<button id='to'>Fade To</button>
+    <script>
+        $(document).ready(function(){
+			$('#show').click(function(){
+				$('#ram').fadeIn(1000).delay(5000);
+			})
+			$('#hide').click(function(){
+				$('#ram').fadeOut(1000);
+			})
+			$('#toggle').click(function(){
+				$('#ram').fadeToggle(1000);
+			})
+			$('#to').click(function(){
+				$('#ram').fadeTo(5000,1);	//fadeTo(second,opacity)
+			})
+		})
+		
+    </script>
+</body>
+</html>

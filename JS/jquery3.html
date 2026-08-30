@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+	<script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <h1>jQuery  get Input value</h1>
+	<input type="text" id='name' placeholder='enter name here..'>
+	<button id="get">get Value</button><br><br><br>
+	
+	<script>
+	//get input value
+	
+		$('#get').click(function(){
+			let name = $('#name').val();
+			alert("Name : "+name);
+		})
+	
+	</script>
+	
+	
+	
+	
+	
+	
+	<h1>jQuery Form</h1>
+	<form id="myForm">
+		Username :<br><input type="text" id='username'><br><br>
+		<button type='submit'>submit</button>
+	</form>
+	<script>
+	//form 
+	$('#myForm').submit(function(e){	// callback function e->event object
+		e.preventDefault();		// stop reload 
+		alert('form submitted');
+	})
+	</script>
+	
+</body>
+</html>

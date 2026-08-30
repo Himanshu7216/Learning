@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+	<script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  
+
+</head>
+<body>
+<h1>Jquery Form events </h1>
+<form id='myform'>
+Username :<input type='text' id='uname' ><br><br>
+Password :<input type='text' id='pass' ><br><br>
+Email :<input type="text" id="email" ><br><br>
+City :<select id="city"> 
+  <option>Ahmedabad</option>
+  <option>Surat</option>
+</select>
+<br><br>
+<button type='reset'>Reset</button>
+<button type='submit'>Submit</button>
+</form>
+<script>
+ $(document).ready(function(){
+	$("#uname").focus(function(){
+	  $(this).css("border","2px solid green");
+	});
+	$("#pass").focus(function(){
+	  $(this).css("border","2px solid green");
+	});
+	$('#email').blur(function(){
+		if($(this).val() ==""){
+			console.log("email is required");
+		}
+	})
+	$('#city').change(function(){
+		console.log('city changed');
+	})
+	
+	$('#myform').on('reset',function(){
+		alert('form reset');
+	})
+ 
+	$('#myform').submit(function(e){
+		e.preventDefault();
+		console.log('form submitted');
+	})
+ })
+</script>
+
+</body>
+</html>

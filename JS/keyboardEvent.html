@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+	<script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+<h1>Jquery keyboard events </h1>
+<input type='text' id='name'>
+<p id="out"></p>
+<script>
+$('#name').keydown(function(){
+	console.log('key down');
+})
+$('#name').keypress(function(){
+	console.log('key pressed');
+})
+$('#name').keyup(function(){
+console.log('key up');
+	$('#out').text($(this).val())
+})
+</script>
+
+</body>
+</html>

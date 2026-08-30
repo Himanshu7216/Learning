@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+	<script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <h1>Jquery Sliding Effect</h1>
+	
+	<button id='down'>Slide Down</button>
+	<button id='up'>Slide Up</button>
+	<button id='both'>Slide Toggle</button>
+
+    <script>
+        $(document).ready(function(){
+			$('#down').click(function(){
+				$('#Thakor').slideDown();
+			});
+			$('#up').click(function(){
+				$('#Thakor').slideUp();
+			});
+			$('#both').click(function(){
+				$('#Thakor').slideToggle();
+			})
+		});
+		
+    </script>
+	<h4 id="Thakor" style="display:none;">Himanshu Thakor</h4>
+</body>
+</html>

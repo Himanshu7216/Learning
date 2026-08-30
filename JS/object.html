@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javascript</title>
+</head>
+<body>
+    <h1>Object Constructor</h1>
+	<p id="para"> </p>
+    <script>
+        function Person(first,last,age,location){
+            this.fname=first;
+            this.lname=last;
+            this.age=age;
+            this.locaton=location;
+        }
+
+        let person1= new Person('Himanshu','Thakor',22,'Vadodara');
+        console.log("First Name: " + person1.fname + "<br>"+
+            "Last Name: " + person1.lname + "<br>"+
+            "Age: " + person1.age + "<br>"+
+            "Location: " + person1.location + "<br>"
+        );
+		document.write("<br>");
+		
+		let person2= new Person('Milan','Patel',21,'Dabhoi');
+        console.log("First Name: " + person2.fname + "<br>"+
+            "Last Name: " + person2.lname + "<br>"+
+            "Age: " + person2.age + "<br>"+
+            "Location: " + person2.location + "<br>"
+        );
+		
+		function showPerson(){
+			for(let key in person1){
+				document.write(key + " : "+person1[key]+"<br>");
+			}
+		}
+		
+		document.getElementById("para").innerTEXT=showPerson();
+
+    </script>
+</body>
+</html>

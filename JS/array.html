@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js</title>
+</head>
+<body>
+    <h1>JavaScript Arrays</h1>
+    <h2>Nested JavaScript Objects and Arrays.</h2>
+    <p id="demo"></p>
+
+    <script>
+		let x='';
+        const myobject={
+			name:'Tony stark',
+			age:45,
+			cars:[
+				{name:'Ford',models:['Fiesta','Focus','Mustang']},
+				{name:'BMW',models:['320','X3','X5']},
+				{name:'Fiat',models:['500','Panda']}
+			]
+		};
+		
+		
+		x += "<h3>Name : "+ myobject.name+"<br> Age : "+myobject.age+"</h3>";
+		for(let i in myobject.cars){
+			x += "<h4>"+myobject.cars[i].name +"</h4>";
+			for(let j in myobject.cars[i].models){
+				x += myobject.cars[i].models[j]+ "<br>";
+			}
+		}
+		
+		document.getElementById('demo').innerHTML= x;
+    </script>
+
+</body>
+</html>

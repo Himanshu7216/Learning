@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+	<script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+	<style>
+	.white{
+		color:white;
+	}
+		.active{
+			color:green;
+			padding:10px;
+		}
+	</style>
+</head>
+<body>
+    <h1>jQuery and add/remove classes</h1>
+	
+	<button id="btn">click</button>
+	<button id="add">addClass</button>
+	<button id="remove">removeClass</button>
+	<script>
+	$(document).ready(function(){
+		$('body').css('background','black');
+		$('h1,p').addClass('white');
+		
+		$('#btn').click(function (){
+			$('p').css({
+			'color':'orange',
+			'font-size':'20px',
+			'font-weight':'500'
+			});
+		});
+		
+		$('#add').click(function(){
+			$('p').addClass('active');
+		})
+		$('#remove').click(function(){
+			$('p').removeClass('active');
+		})
+		
+	});
+	</script>
+	<p>Jay Shree Ram </p>
+	
+</body>
+</html>

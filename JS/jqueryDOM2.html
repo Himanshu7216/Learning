@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+	<script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+
+</head>
+<body>
+	<h1>Jquery append and remove </h1>
+	<p id='pera'>this is paragraph</p>
+	<p id='pera1'>this is paragraph</p>
+	
+	<button id='del'>Delete</button>
+   <ul id='list'>
+	<li>Apple</li>
+   </ul>
+   <button id='add'>Add To List</button>
+<script>
+	$(document).ready(function(){
+		$('#add').click(function(){
+			$('#list').append('<li>Mango</li>');
+		})
+		$('#del').click(function(){
+			$('#pera').remove();
+		})
+		
+	})
+</script>
+
+</body>
+</html>

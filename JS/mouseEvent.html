@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+	<script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <style>
+    #container{
+      width:300px;
+      height:150px;
+      background:lightgray;
+      text-align:center;
+      line-height:150px;
+      font-size:18px;
+      margin-top:20px;
+    }
+  </style>
+
+</head>
+<body>
+	<h1>Jquery Mouse Event </h1>
+<button id="btn">Click me</button>
+<button id="btn2">Double Click me</button>
+<div id='box'> mouseenter & mouseleave</div>
+<div id='box2'> Hover here</div>
+
+<h3>Move mouse inside the box 👇</h3>
+<div id="container">Move mouse here</div>
+
+<script>
+//click
+$("#btn").click(function(){
+  alert("Button clicked");
+});
+
+//dblclick
+$("#btn2").dblclick(function(){
+  alert("Button clicked");
+});
+
+//mouseenter (hover)
+$('#box').mouseenter(function(){
+	$(this).css({'color':'green','font-size':'20px'})
+})
+
+//mouseleave
+$('#box').mouseleave(function(){
+	$(this).css({'color':'gray','font-size':'20px'})
+})
+
+//hover  [mouseenter + mouseleave]
+//.hover(enterFunction, leaveFunction)
+$('#box2').hover(function(){
+    $(this).css("background","orange");
+  },
+  function(){
+    $(this).css("background","blue");
+  }
+);
+
+//mouse Move
+$("#container").mousemove(function(){
+  $(this).css("background","green");
+});
+
+</script>
+
+</body>
+</html>

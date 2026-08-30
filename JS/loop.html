@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+  <head>
+    <title>javascript</title>
+  </head>
+  <body>
+    <h1>Javascript Loops</h1>
+    <p id="para"></p>
+
+    <script>
+	document.writeln("<h3>Stranger Things</h3>");
+	document.writeln("Example 1 <br>");
+      const vecna={
+      	firstname:'Henry',
+      	age:37,
+      	occupation:'right hand of Mind Flayer'
+      };
+      
+		//document.write(vecna['firstname']);
+		//document.write(vecna.firstname);
+		//document.write('Name : '+vecna.firstname+'<br>'+ 'Age : '+vecna.age+'<br>'+ 'Occupation : '+vecna.occupation);
+
+		//for..in loop
+		for(let key in vecna){
+			document.write(key +":"+vecna[key]+"<br>");
+		}
+		document.write("<br><br>");
+		document.writeln("Example 2<br>");
+      const user=[
+      	{firstname:'Mike',age:18,occupation:'student'},
+      	{firstname:'Lucas',age:17,occupation:'student'},
+      	{firstname:'Dustin',age:17,occupation:'student'},
+      	{firstname:'Will',age:17,occupation:'student'},
+      	{firstname:'Steav',age:22,occupation:'shopkeeper'},
+      	{firstname:'Nancy',age:20,occupation:'hunter'},
+      	{firstname:'Jonathon',age:21,occupation:'photographer'}
+      ];
+      
+	  //document.write(user[4].firstname);
+	  
+	/*  for(let i=0;i<user.length;i++)
+	  {
+		document.write('Name : '+user[i].firstname+' | '+ 'Age : '+user[i].age+' | '+ 'Occupation : '+user[i].occupation +"<br>");
+	  }
+	*/
+	
+	//for...of loop used for array and string
+	for(let value of user){
+		document.write("Name : "+value['firstname']+" | Age :"+value['age']+" | occupation : "+value['occupation']+"<br>");
+	}
+	  console.log(user[6].firstname);
+	  console.log(user[6].age);
+	  console.log(user[6].occupation);
+	  
+	  document.write("<br><br>");
+	  //window.alert(user[5].firstname + " is back !");
+	  //alert(user[2].firstname + " is also here baby");
+    </script>
+  </body>
+</html>

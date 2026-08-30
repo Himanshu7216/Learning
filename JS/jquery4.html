@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+	<script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <h1>Jquery Display Effect</h1>
+	
+	
+	<button id="hideBtn">Hide</button>
+	<button id="showBtn">Show</button>
+	<button id="toggelBtn">Toggle</button>
+    <script>
+        $(document).ready(function (){
+			$('#hideBtn').click(function (){
+				$('#greet').hide();
+			})
+			$('#showBtn').click(function (){
+				$('#greet').show();
+			})
+			$('#toggelBtn').click(function() {
+				$('#greet').toggle();
+			})
+		})
+    </script>
+	<h3 id="greet">hello coder.</h3>
+</body>
+</html>
